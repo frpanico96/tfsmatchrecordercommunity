@@ -10,17 +10,17 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Pick</fullName>
+                <fullName>PICK</fullName>
                 <default>false</default>
                 <label>Pick</label>
             </value>
             <value>
-                <fullName>Ban</fullName>
+                <fullName>BAN</fullName>
                 <default>false</default>
                 <label>Ban</label>
             </value>
             <value>
-                <fullName>Decider</fullName>
+                <fullName>DECIDER</fullName>
                 <default>false</default>
                 <label>Decider</label>
             </value>

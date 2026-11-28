@@ -8,4 +8,22 @@ public with sharing class MatchTriggerImp extends TriggerRunner {
 
     }
 
+
+    public override void afterUpdate(List<SObject> record, Map<Id, SObject> oldMap){
+
+        /* Can fire only with one record */
+        if(record.size() > 1){
+            return;
+        }
+
+        Match__c match = (Match__c) record[0];
+        Match__c oldMatch  = (Match__c) (oldMap.get(match.Id));
+        System.debug(match.Status__c);
+        System.debug(oldMatch.Status__c);
+        if(match.Status__c == 'Played' && oldMatch.Status__c != match.Status__c){
+            System.enqueueJob(new MatchReporterBot(match.Id));
+        }
+
+    }
+
 }
